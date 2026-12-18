@@ -200,20 +200,21 @@ UNICODE-NAME, such as \"CUNEIFORM_SIGN_A_TIMES_A\"."
 
 (deftest sign-ascii-follows-latin
     (:suite known-answers
-     :claim "The :ASCII of every sign is its :LATIN with each special character replaced as in +LATIN-TO-ASCII+, with one exception that 1.0.0 has: numeral-two-eshe3, whose :ASCII is \"1(ESHE3)\"")
+     :claim "The :ASCII of every sign is its :LATIN with each special character replaced as in +LATIN-TO-ASCII+; numeral-two-eshe3, the one sign 1.0.0 had wrong, is \"2(ESHE3)\"")
   (let ((mismatches '()))
     (loop for (name . plist) in (table-alist cuneiform:*cuneiform-signs*)
           do (unless (string= (getf plist :ascii) (latin-to-ascii (getf plist :latin)))
                (push (list name (getf plist :ascii)) mismatches)))
-    ;; The exception looks like a slip in the table: the sign's :LATIN starts
-    ;; with 2, and "1(ESHE3)" is also the :ASCII of numeral-one-eshe3.  It is
-    ;; recorded here, not corrected, because correcting it changes an output.
-    (expect-equal '(("numeral-two-eshe3" "1(ESHE3)")) mismatches
-                  :description "signs whose :ASCII is not their transliterated :LATIN")))
+    (expect-equal '() mismatches
+                  :description "signs whose :ASCII is not their transliterated :LATIN")
+    ;; In 1.0.0 the :ASCII of numeral-two-eshe3, U+12459 CUNEIFORM NUMERIC
+    ;; SIGN TWO ESHE3, was "1(ESHE3)", the :ASCII of numeral-one-eshe3.
+    (expect-equal "1(ESHE3)" (getf (gethash "numeral-one-eshe3" cuneiform:*cuneiform-signs*) :ascii))
+    (expect-equal "2(ESHE3)" (getf (gethash "numeral-two-eshe3" cuneiform:*cuneiform-signs*) :ascii))))
 
 (deftest sign-transliterations-are-distinct
     (:suite known-answers
-     :claim "No two signs share a :LATIN, and no two share an :ASCII except numeral-one-eshe3 and numeral-two-eshe3")
+     :claim "No two signs share a :LATIN, and no two share an :ASCII")
   (flet ((shared (indicator)
            (let ((seen (make-hash-table :test 'equal)) (shared '()))
              (loop for (name . plist) in (table-alist cuneiform:*cuneiform-signs*)
@@ -223,7 +224,7 @@ UNICODE-NAME, such as \"CUNEIFORM_SIGN_A_TIMES_A\"."
                       seen)
              (sort shared #'string< :key #'car))))
     (expect-equal '() (shared :latin) :description "signs sharing a :LATIN")
-    (expect-equal '(("1(ESHE3)" "numeral-one-eshe3" "numeral-two-eshe3")) (shared :ascii)
+    (expect-equal '() (shared :ascii)
                   :description "signs sharing an :ASCII")))
 
 (deftest sign-latin-known-answers

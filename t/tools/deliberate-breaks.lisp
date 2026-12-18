@@ -72,8 +72,8 @@ ORIGINAL is the function it replaces."
     ("the sign table compares names with EQUAL"
      (setf cuneiform:*cuneiform-signs* (equal-copy cuneiform:*cuneiform-signs*))
      (sign-table-covers-its-code-ranges tables-ignore-case))
-    ("the :ASCII of numeral-two-eshe3 becomes 2(ESHE3): an output change"
-     (setf (getf (gethash "numeral-two-eshe3" cuneiform:*cuneiform-signs*) :ascii) "2(ESHE3)")
+    ("the :ASCII of numeral-two-eshe3 is 1(ESHE3) again (1.0.0)"
+     (setf (getf (gethash "numeral-two-eshe3" cuneiform:*cuneiform-signs*) :ascii) "1(ESHE3)")
      (sign-ascii-follows-latin sign-transliterations-are-distinct))
     ("the :ASCII of a-times-ha keeps the breve-below H"
      (setf (getf (gethash "a-times-ha" cuneiform:*cuneiform-signs*) :ascii)
