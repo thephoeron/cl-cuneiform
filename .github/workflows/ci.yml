@@ -1,4 +1,4 @@
-# Run the cl-cuneiform test suite (cl-falsify) on seven Common
+# Run the cl-cuneiform test suite (cl-falsify) on six Common
 # Lisp implementations, each installed from its most recent binary
 # release.  Each implementation is its own job, so each shows its own
 # result; only SBCL's job decides whether the run passes (the others have
@@ -39,7 +39,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lisp: [sbcl, ccl, ecl, abcl, clasp, clisp, cmucl]
+        # CMUCL is not tested: esrap, which the library depends on, does
+        # not compile on CMUCL 21f (issue 6).
+        lisp: [sbcl, ccl, ecl, abcl, clasp, clisp]
     steps:
       - name: Check out cl-cuneiform
         uses: actions/checkout@v4
