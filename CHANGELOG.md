@@ -7,12 +7,18 @@ All notable changes to CL-CUNEIFORM are listed here. The format follows
 ## [1.0.1] - 2026-12-18
 
 A maintenance release: bug fixes and hardening. The eleven exported symbols
-and their lambda lists are unchanged, and so is every value 1.0.0 returned
-for input it handled correctly. Two calls that went wrong silently in 1.0.0
-now signal an error; they are listed first under Fixed.
+and their lambda lists are unchanged. Every value 1.0.0 returned for input it
+handled correctly is unchanged too, except one entry of the sign table that
+was wrong and is corrected. Two calls that went wrong silently in 1.0.0 now
+signal an error. These three are listed first under Fixed.
 
 ### Fixed
 
+- The sign `numeral-two-eshe3` (U+12459, CUNEIFORM NUMERIC SIGN TWO ESHE3)
+  had the ASCII transliteration `1(ESHE3)`, the same as `numeral-one-eshe3`.
+  It is now `2(ESHE3)`, in line with its Latin transliteration `2(EŠE₃)`.
+  Code that looked for the old value under this sign will no longer find
+  it.
 - `replace-all` with an empty `part` never returned: it wrote the
   replacement without end. It now signals an error.
 - `get-sign-for-reading` returned wrong characters, without any error, on a
@@ -78,10 +84,6 @@ now signal an error; they are listed first under Fixed.
   `parse-string` and `parse-file` consume leading blank lines and return no
   parse tree. The tests record this behaviour so that a change to it is
   noticed; they do not endorse it.
-- The sign `numeral-two-eshe3` has the ASCII transliteration `1(ESHE3)`,
-  the same as `numeral-one-eshe3`, where its Latin transliteration says
-  two. Correcting it changes a value the library returns, so it is left for
-  the maintainer to decide.
 - `split-sequence` is still a dependency, though the library does not call
   it.
 
