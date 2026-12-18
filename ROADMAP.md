@@ -200,6 +200,26 @@ to a sign that exists, and that nothing was lost in the copying. It cannot
 check that a reading is right. A review by someone trained in the field would
 close that gap.
 
+### 10. API documentation
+
+State: ready to build for the API as it is. It grows with every item above.
+
+The library exports eleven symbols: the version, the two tables,
+`get-sign-for-reading`, `parse-string`, `parse-file`, `replace-all`, and the
+four grammar names. The version, the tables and the functions have docstrings. The README
+has no section on the API: it explains how to read transcriptions, and says
+nothing of how to call the library.
+
+API documentation would give, for each exported symbol, what it is, its
+arguments, what it returns, the errors it signals and an example, and for
+each table the shape of its entries. It would also say plainly what the
+parser does today, which is to return no parse tree. No outside source is
+needed. One choice is open: whether it lives in the README, in a file of its
+own, or is generated from the docstrings.
+
+Each later item that adds or changes an exported symbol (items 2 to 6) would
+bring its own documentation with it.
+
 ## What was not verified
 
 - Whether any reading or any sign name is correct. Sources were compared with
