@@ -91,9 +91,13 @@ As well, reading of cuneiform signs requires additional characters.  Sumerian is
 
 Subscript numerals in the transcriptions are not read, they are used for cataloging purposes.
 
+### Roadmap
+
+What the library does not do yet, and what each item would take, is in the [roadmap](ROADMAP.md): the signs of later Unicode versions, a full table of readings, a working parser and C-ATF output among them.
+
 ### About this release
 
-Release 1.0.1 was prepared by Claude (Anthropic's AI model): it reviewed the code, fixed the bugs listed in the [changelog](CHANGELOG.md), and wrote the cl-falsify test suite, the CI and the sections of this README on tests and platforms. It was orchestrated by "the Phoeron" Colin J.E. Lupton, who wrote CL-CUNEIFORM and maintains it.
+Release 1.0.1 was prepared by Claude (Anthropic's AI model): it reviewed the code, fixed the bugs listed in the [changelog](CHANGELOG.md), and wrote the cl-falsify test suite, the CI, the [roadmap](ROADMAP.md) and the sections of this README on tests and platforms. It was orchestrated by "the Phoeron" Colin J.E. Lupton, who wrote CL-CUNEIFORM and maintains it.
 
 ### License
 

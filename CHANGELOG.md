@@ -72,6 +72,10 @@ signal an error. These three are listed first under Fixed.
 - Continuous integration on GitHub Actions for SBCL, Clozure CL, ECL, ABCL,
   Clasp and CLISP.
 - This changelog.
+- `ROADMAP.md`, which lists what the library does not do yet (the signs of
+  later Unicode versions, a full table of readings, a working parser, C-ATF
+  output), the sources each item could draw on and their terms of use. It
+  adds no code.
 
 ### Removed
 
