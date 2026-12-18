@@ -13,7 +13,7 @@
     (declare (ignore blanks))
     content))
 
-(defrule ascii-block block)
+(defrule ascii-block text-block)
 
 
 ;; EOF

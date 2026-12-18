@@ -1,4 +1,4 @@
-;;;; -*- Mode: LISP; Syntax: COMMON-LISP; Package: CL-CUNEIFORM; Base: 10 -*-
+;;;; -*- Mode: LISP; Syntax: COMMON-LISP; Package: CL-CUNEIFORM-ASD; Base: 10 -*-
 ;;;; file: cl-cuneiform.asd
 
 ;;;; Copyright (c) 2014--2015, "the Phoeron" Colin J.E. Lupton <//thephoeron.com>
@@ -12,7 +12,9 @@
 
 (in-package :cl-cuneiform-asd)
 
-(defvar *cl-cuneiform-version* "1.0.0")
+;; DEFPARAMETER, so that loading a newer cl-cuneiform.asd into an image
+;; that has seen an older one updates the version.
+(defparameter *cl-cuneiform-version* "1.0.1")
 
 (defsystem #:cl-cuneiform
   :serial t
@@ -20,10 +22,24 @@
   :version #.*cl-cuneiform-version*
   :author "\"the Phoeron\" Colin J.E. Lupton <sysop@thephoeron.com>"
   :license "MIT"
+  :homepage "https://github.com/thephoeron/cl-cuneiform"
+  :bug-tracker "https://github.com/thephoeron/cl-cuneiform/issues"
+  :source-control (:git "https://github.com/thephoeron/cl-cuneiform.git")
+  ;; The sign tables hold characters outside ASCII.
+  :encoding :utf-8
+  ;; UIOP reads the sign tables and PARSE-FILE's files as UTF-8 on every
+  ;; implementation.  SPLIT-SEQUENCE is not called by the library; it stays
+  ;; because CL-CUNEIFORM has always loaded it.
   :depends-on (:split-sequence
-               :esrap)
+               :esrap
+               :uiop)
   :components ((:file "packages")
                (:file "utils")
+               ;; The sign tables, read into maps.lisp when it is compiled.
+               ;; Listed here so that ASDF knows the files belong to the
+               ;; system.
+               (:static-file "cuneiform-plist.lisp-expr")
+               (:static-file "sign-readings-plist.lisp-expr")
                (:file "maps")
                (:module "grammars"
                 :serial t
@@ -33,5 +49,6 @@
                              (:file "sumerian")
                              (:file "akkadian")))
                (:file "parser")
-               (:file "cl-cuneiform")))
+               (:file "cl-cuneiform"))
+  :in-order-to ((test-op (test-op "cl-cuneiform-test"))))
 ;; EOF

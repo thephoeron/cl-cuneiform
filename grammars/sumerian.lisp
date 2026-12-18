@@ -13,6 +13,6 @@
     (declare (ignore blanks))
     content))
 
-(defrule sumerian-block block)
+(defrule sumerian-block text-block)
 
 ;; EOF

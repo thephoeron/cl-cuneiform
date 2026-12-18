@@ -1,30 +1,35 @@
-;;;; -*- Mode: LISP; Syntax: COMMON-LISP; Package: CL-CUNEIFORM-TEST; Base: 10 -*-
+;;;; -*- Mode: LISP; Syntax: COMMON-LISP; Package: CL-USER; Base: 10 -*-
 ;;;; file: cl-cuneiform-test.asd
 
-;;;; Copyright (c) 2014--2015, "the Phoeron" Colin J.E. Lupton <//thephoeron.com>
+;;;; Copyright (c) 2014--2026, "the Phoeron" Colin J.E. Lupton <//thephoeron.com>
 ;;;; See LICENSE for additional information.
 
-(in-package :cl-user)
+;;;; The cl-falsify test suite for CL-CUNEIFORM.  Run it with
+;;;;   (asdf:test-system "cl-cuneiform")
+;;;; cl-falsify (https://github.com/thephoeron/cl-falsify) is not in
+;;;; Quicklisp: clone it into Quicklisp's local-projects first.
 
-(defpackage cl-cuneiform-test-asd
-  (:use :cl :asdf))
-
-(in-package :cl-cuneiform-test-asd)
-
-(defsystem #:cl-cuneiform-test
+;; This file reads nothing from cl-cuneiform.asd, so it loads on its own,
+;; before or after it.  The suite checks that the two versions agree.
+(asdf:defsystem #:cl-cuneiform-test
   :serial t
-  :version #.cl-cuneiform-asd:*cl-cuneiform-version*
+  :version "1.0.1"
   :description "Test Suite for CL-CUNEIFORM."
   :author "\"the Phoeron\" Colin J.E. Lupton <sysop@thephoeron.com>"
   :license "MIT"
+  :encoding :utf-8
   :depends-on (#:cl-cuneiform
-               #:prove)
+               #:esrap
+               #:uiop
+               #:cl-falsify)
   :components ((:module "t"
                 :serial t
-                :components ((:test-file "cl-cuneiform"))))
-  :defsystem-depends-on (prove-asdf)
-  :perform (test-op :after (op c)
-                    (funcall (intern #.(string :run-test-system) :prove-asdf) c)
-                    (asdf:clear-system c)))
+                :components ((:file "package")
+                             (:file "suite")
+                             (:file "known-answers")
+                             (:file "properties")
+                             (:file "hardening"))))
+  :perform (asdf:test-op (op c)
+             (uiop:symbol-call :cl-falsify :test-system "CL-CUNEIFORM-TEST:ALL")))
 
 ;; EOF

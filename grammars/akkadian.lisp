@@ -13,7 +13,7 @@
     (declare (ignore blanks))
     content))
 
-(defrule akkadian-block block)
+(defrule akkadian-block text-block)
 
 
 ;; EOF
