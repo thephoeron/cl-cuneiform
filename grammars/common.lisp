@@ -8,6 +8,12 @@
 
 ;;; Common Parser Grammar Rules
 
+;; ESRAP keeps one rule per symbol for the whole image, so every rule here is
+;; named by a symbol of this package.  Up to 1.0.0 two were named BLOCK and
+;; SPACE, which this package inherits from COMMON-LISP: any other grammar in
+;; the image that named a rule CL:BLOCK or CL:SPACE replaced them, or was
+;; replaced by them.  They are TEXT-BLOCK and SPACES now.
+
 ;; Whitespace
 
 (defrule eof (! character)
@@ -19,13 +25,13 @@
 (defrule newline (or #\linefeed (and #\return #\linefeed))
   (:text t))
 
-(defrule space (* space-char)
+(defrule spaces (* space-char)
   (:text t))
 
-(defrule space-newline (and space (? (and newline space)))
+(defrule space-newline (and spaces (? (and newline spaces)))
   (:text t))
 
-(defrule blank-line (and space newline)
+(defrule blank-line (and spaces newline)
   (:constant "
 "))
 
@@ -35,17 +41,17 @@
 (defrule line-break (and "  " normal-endline)
   (:constant '(:line-break)))
 
-(defrule normal-endline (and space newline (! blank-line))
+(defrule normal-endline (and spaces newline (! blank-line))
   (:text t))
 
 (defrule endline (or line-break terminal-endline normal-endline))
 
-(defrule terminal-endline (and space newline eof)
+(defrule terminal-endline (and spaces newline eof)
   (:text t))
 
-(defrule whitespace (or eof space-char newline space space-newline blank-line nonindent-space line-break normal-endline endline terminal-endline))
+(defrule whitespace (or eof space-char newline spaces space-newline blank-line nonindent-space line-break normal-endline endline terminal-endline))
 
-(defrule block (not whitespace)
+(defrule text-block (not whitespace)
   (:text t))
 
 ;; EOF

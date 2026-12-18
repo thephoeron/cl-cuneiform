@@ -9,7 +9,6 @@
 (defpackage #:cl-cuneiform
   (:nicknames #:cuneiform)
   (:use :cl
-        :cl-user
         :split-sequence
         :esrap)
   (:export #:*cl-cuneiform-version*
@@ -26,6 +25,7 @@
 
 (in-package :cl-cuneiform)
 
-(defvar *cl-cuneiform-version* #.cl-cuneiform-asd:*cl-cuneiform-version*)
+(defparameter *cl-cuneiform-version* #.cl-cuneiform-asd:*cl-cuneiform-version*
+  "The version of CL-CUNEIFORM, a string such as \"1.0.1\".")
 
 ;; EOF

@@ -13,6 +13,6 @@
     (declare (ignore blanks))
     content))
 
-(defrule latin-block block)
+(defrule latin-block text-block)
 
 ;; EOF

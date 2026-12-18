@@ -9,11 +9,16 @@
 ;;; Parsing Interface
 
 (defun parse-string (str grammar)
-  "Parse a string using the provided grammar. Valid grammars are 'ASCII, 'LATIN, 'SUMERIAN, and 'AKKADIAN."
+  "Parse a string using the provided grammar. Valid grammars are 'ASCII, 'LATIN, 'SUMERIAN, and 'AKKADIAN.
+Return what ESRAP:PARSE returns with junk allowed: the result, the position
+where parsing stopped (NIL if it reached the end of STR), and whether the
+parse succeeded."
+  (check-type str string)
   (parse grammar str :junk-allowed t))
 
 (defun parse-file (pathname grammar)
-  "Parse a text file using the provided grammar. Valid grammars are 'ASCII, 'LATIN, 'SUMERIAN, and 'AKKADIAN."
+  "Parse a text file using the provided grammar. Valid grammars are 'ASCII, 'LATIN, 'SUMERIAN, and 'AKKADIAN.
+The file is read as UTF-8.  Returns as PARSE-STRING does."
   (parse-string (slurp-file pathname) grammar))
 
 ;; EOF

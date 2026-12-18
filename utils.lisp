@@ -8,8 +8,19 @@
 
 ;; From Common Lisp Cookbook.  Need to find an optimized implementation of this.
 (defun replace-all (string part replacement &key (test #'char-equal))
-  "Returns a new string in which all the occurences of the part is replaced with replacement."
-  (with-output-to-string (out)
+  "Return a new string in which every occurrence of PART in STRING is
+replaced with REPLACEMENT.  Occurrences are found from left to right and do
+not overlap.  TEST compares an element of PART with a character of STRING;
+the default, CHAR-EQUAL, ignores case.  PART is a non-empty sequence of
+characters: an empty PART signals an error, because it occurs everywhere."
+  (check-type string string)
+  (check-type part sequence)
+  (check-type replacement string)
+  (when (zerop (length part))
+    (error "REPLACE-ALL: PART is empty, so it has no occurrences to replace in ~S." string))
+  ;; The element type is given because an implementation may default to a
+  ;; narrower one than CHARACTER.
+  (with-output-to-string (out nil :element-type 'character)
     (loop with part-length = (length part)
           for old-pos = 0 then (+ pos part-length)
           for pos = (search part string
@@ -21,12 +32,8 @@
           when pos do (write-string replacement out)
           while pos)))
 
-;; From http://www.ymeme.com/slurping-a-file-common-lisp-83.html
 (defun slurp-file (path)
-  "Slurp a file"
-  (with-open-file (stream path)
-    (let ((seq (make-array (file-length stream) :element-type 'character :fill-pointer t)))
-      (setf (fill-pointer seq) (read-sequence seq stream))
-      seq)))
+  "Return the contents of the file PATH, read as UTF-8, as a string."
+  (uiop:read-file-string path))
 
 ;; EOF
