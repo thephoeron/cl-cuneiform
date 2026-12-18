@@ -1,30 +1,52 @@
 # 𒀰 CL-CUNEIFORM
 
-[![Build Status](https://travis-ci.org/thephoeron/cl-cuneiform.svg?branch=master)](https://travis-ci.org/thephoeron/cl-cuneiform)
-[![Coverage Status](https://coveralls.io/repos/thephoeron/cl-cuneiform/badge.svg?branch=master)](https://coveralls.io/r/thephoeron/cl-cuneiform?branch=master)
+[![CI](https://github.com/thephoeron/cl-cuneiform/actions/workflows/ci.yml/badge.svg)](https://github.com/thephoeron/cl-cuneiform/actions/workflows/ci.yml)
 [![Quicklisp](http://quickdocs.org/badge/cl-cuneiform.svg)](http://quickdocs.org/cl-cuneiform/)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Join the chat at https://gitter.im/thephoeron/cl-cuneiform](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/thephoeron/cl-cuneiform?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 
 Common Lisp library for handling and parsing unicode Sumerian and Akkadian cuneiform signs, and their ASCII and Latin representations.
 
+### Running the Tests
+
+The tests use [cl-falsify](https://github.com/thephoeron/cl-falsify), which is not in Quicklisp yet: clone it into `~/quicklisp/local-projects/` first, beside CL-CUNEIFORM. Then:
+
+```lisp
+(ql:quickload "cl-cuneiform-test")
+(asdf:test-system "cl-cuneiform")
+```
+
+The known-answer tests compare the package, the sign table and the readings table with what 1.0.0 published, and the sign table with the Unicode names and code points the running Lisp knows. The property tests check `replace-all` against a second, independent implementation over drawn strings, and the table lookups and the parser over drawn input. The hardening tests give each exported function arguments of the wrong type, empty and very long input, and files that do not exist. Each test states a prediction that could be false and records its seed, so any failure can be replayed. A pass means the predictions survived the trials run: they are corroborated, not proven.
+
+Two tools live in `t/tools/`: `coverage.lisp` (coverage with sb-cover, report in `./coverage/`) and `deliberate-breaks.lisp` (breaks the library on purpose, in a fresh SBCL for each break, to show that the tests notice).
+
 ### Supported Platforms
 
-CL-CUNEIFORM is known to compile and pass all tests with 100% code coverage on the latest 64-bit versions of the following Lisp implementations:
+CI runs the test suite on GitHub Actions for every push and pull request that changes Lisp code, a sign table, a system definition or the CI itself, on Ubuntu 24.04 (x86-64), with each Lisp installed from its most recent binary release:
 
-- SBCL
-- Clozure CL
-- CLISP
-- ECL
-- ABCL
-- Allegro CL
+| Implementation | Version | Result |
+|----------------|---------|--------|
+| SBCL | 2.6.11 (sbcl.org binary release) | passes: 43 tests, 2281 trials |
+| Clozure CL | 1.14 (binary release) | passes: 42 tests, 1 skipped |
+| ECL | 21.2.1 (Ubuntu's package; ECL publishes no Linux binaries) | passes: 43 tests, 2281 trials |
+| ABCL | 1.9.2 (abcl.org binary release, on OpenJDK 17.0.21.1) | passes: 40 tests, 3 skipped; no cuneiform characters (see below) |
+| Clasp | 3.0.1-432-g90f0ff882 (the developers' nightly Ubuntu 24.04 package) | passes: 43 tests, 2281 trials |
+| CLISP | 2.49.93+ (Ubuntu's package 1:2.49.20210628.gitde01f0f-3.1build3) | passes: 43 tests, 2281 trials |
 
-It *does not build* on:
-- CMUCL
+Only SBCL's result decides whether a CI run passes; each of the others shows its own pass or fail. Results are from the CI run on 2026-12-18.
+
+A skipped test is one that cannot be run on that Lisp. Clozure CL 1.14 gives the cuneiform characters no Unicode names, so the test that compares sign names with them has nothing to compare.
+
+ABCL's characters are 16 bits wide, and every cuneiform character lies above that range. On ABCL the tables, `replace-all` and the parser work, but `get-sign-for-reading` signals an error, because the Lisp cannot represent the characters it would return; in 1.0.0 it returned wrong characters there. The three tests that need those characters are skipped on ABCL.
+
+CL-CUNEIFORM *does not build* on:
+
+- CMUCL: [esrap](https://github.com/scymtym/esrap), which the library depends on, does not compile on CMUCL 21f ([issue 6](https://github.com/thephoeron/cl-cuneiform/issues/6)), so CMUCL is not in the CI. Its characters are also 16 bits wide.
 
 It *has not been tested* on:
-- LispWorks
-- Clasp
+
+- Allegro CL and LispWorks, which the CI cannot install
+- GCL, which Quicklisp does not support
 - or other available Common Lisp implementations
 
 ### Unicode Cuneiform Fonts
@@ -68,6 +90,10 @@ As well, reading of cuneiform signs requires additional characters.  Sumerian is
 **Ṭ** (teth): /t'/, possibly an alveolar ejective. In ASCII transcriptions, it appears as "T,".
 
 Subscript numerals in the transcriptions are not read, they are used for cataloging purposes.
+
+### About this release
+
+Release 1.0.1 was prepared by Claude (Anthropic's AI model): it reviewed the code, fixed the bugs listed in the [changelog](CHANGELOG.md), and wrote the cl-falsify test suite, the CI and the sections of this README on tests and platforms. It was orchestrated by "the Phoeron" Colin J.E. Lupton, who wrote CL-CUNEIFORM and maintains it.
 
 ### License
 

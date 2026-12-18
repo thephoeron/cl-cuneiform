@@ -14,7 +14,7 @@
 
 ;; DEFPARAMETER, so that loading a newer cl-cuneiform.asd into an image
 ;; that has seen an older one updates the version.
-(defparameter *cl-cuneiform-version* "1.0.0")
+(defparameter *cl-cuneiform-version* "1.0.1")
 
 (defsystem #:cl-cuneiform
   :serial t

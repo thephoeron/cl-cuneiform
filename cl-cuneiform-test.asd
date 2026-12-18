@@ -13,7 +13,7 @@
 ;; before or after it.  The suite checks that the two versions agree.
 (asdf:defsystem #:cl-cuneiform-test
   :serial t
-  :version "1.0.0"
+  :version "1.0.1"
   :description "Test Suite for CL-CUNEIFORM."
   :author "\"the Phoeron\" Colin J.E. Lupton <sysop@thephoeron.com>"
   :license "MIT"
