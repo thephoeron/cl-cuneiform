@@ -3,7 +3,6 @@
 [![CI](https://github.com/thephoeron/cl-cuneiform/actions/workflows/ci.yml/badge.svg)](https://github.com/thephoeron/cl-cuneiform/actions/workflows/ci.yml)
 [![Quicklisp](http://quickdocs.org/badge/cl-cuneiform.svg)](http://quickdocs.org/cl-cuneiform/)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Join the chat at https://gitter.im/thephoeron/cl-cuneiform](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/thephoeron/cl-cuneiform?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 
 Common Lisp library for handling and parsing unicode Sumerian and Akkadian cuneiform signs, and their ASCII and Latin representations.
 
